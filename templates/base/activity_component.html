@@ -1,0 +1,9 @@
+<h3>Recent activity</h3>
+      <hr>
+      {%for msg in room_messages%}
+      <small>@{{msg.user}}</small>
+      <span>{{msg.createdAt|timesince}}</span>
+      <p>replied to post "{{msg.room}}"</p>
+      <p>{{msg.body}}</p>
+      <hr>
+      {%endfor%}

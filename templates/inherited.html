@@ -1,0 +1,13 @@
+<a href="{%url 'home'%}">
+    <p>go back home</p>
+</a>
+<hr>
+{%if request.user.is_authenticated%}
+    <p>Welcome: {{request.user}} </p>
+    <a href="{%url 'logoutUser'%}">Logout</a>
+    {%else%}
+<a href="{%url 'loginPage'%}">Login</a>
+{%endif%}
+<form method="get" action="{%url 'home'%}">
+    <input type="text"name = 'q' placeholder="Search ....">
+</form>

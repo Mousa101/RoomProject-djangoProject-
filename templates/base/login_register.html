@@ -1,0 +1,33 @@
+{%extends 'main.html'%}
+
+{%block content%}
+{%if page == 'login'%}
+<div>
+    <form method="POST" action="">
+        {%csrf_token%}
+        <label for="username">User name:</label>
+        <input type="text" name="username" placeholder="Enter username">
+        <label for="password">Password: </label>
+        <input type="password" name="password" placeholder="Enter password">
+        <input type="submit" value="login">  
+        <span>Havn't you register yet! <a href="{%url 'registerUser'%}">Register</a></span>
+    </form>
+</div>
+{%else%}
+<div>
+    <form method="POST" action="">
+        {%csrf_token%}
+        {{form.as_p}}
+        <input type="submit" value="register">
+        <span>Already have account! <a href="{%url 'loginPage'%}">Login here</a></span>
+    </form>
+</div>
+{%endif%}
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{%endblock content%}

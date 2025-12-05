@@ -1,0 +1,9 @@
+<h3>Browse Topic</h3>
+      <p>{{room_count}} available room</p>
+      <hr>
+      <a href="{%url 'home'%}">All</a>
+      {%for topic in topics%}
+      <div>
+        <a href="{%url 'home'%}?q={{topic.name}}">{{topic}}</a>
+      </div>
+      {%endfor%}

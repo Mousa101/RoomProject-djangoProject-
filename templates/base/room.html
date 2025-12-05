@@ -1,0 +1,52 @@
+{%extends 'main.html'%}
+<h1>ROOM template: </h1>
+<hr>
+{%block content%}
+<style>
+    .room-container{
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+    }
+</style>
+<div class="room-container">
+    <div>
+    <h1>room name:</h1>
+    <br>
+    <p>{{room.name}}</p>
+    <hr>
+    <h1>room size</h1>
+    <hr>
+    <p> {{room.description}} </p>
+    <div class="comment-rapepr">
+        <h3>Conversation</h3>
+        <hr>
+        {%for msg in room_messages%}
+        {%if request.user == msg.user%}
+        <a href="{%url 'delete-msg' msg.id%}">Delete</a>
+        <a href="{%url 'update-msg' msg.id%}">Update</a>
+        {%endif%}
+        <br>
+        <small>@{{msg.user}} {{msg.createdAt|timesince}}</small>
+        <p>{{msg.body}}</p>
+        <hr>
+        {%endfor%}
+    </div>
+    {%if request.user.is_authenticated%}
+    <div class="comment-form">
+        <form action=""method="POST">
+            {%csrf_token%}
+            <input type="text" name="body" placeholder="Write your msg here" >
+        </form>
+    </div>
+    {%endif%}
+    </div>
+    
+    <div>
+        <h3>Participants 🚦  </h3>
+        {%for parts in part%}
+        <span>{{parts.username}}</span>
+        {%endfor%}
+        <hr>
+    </div>
+</div>
+{%endblock%}
